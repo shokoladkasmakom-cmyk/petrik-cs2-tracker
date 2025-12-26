@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <title>Petrik CS2 — Match Stats</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #0f172a;
+      color: #e5e7eb;
+      padding: 20px;
+    }
+    h1 { color: #38bdf8; }
+    form, table {
+      background: #020617;
+      padding: 15px;
+      border-radius: 12px;
+      margin-bottom: 20px;
+    }
+    input, select, button {
+      padding: 8px;
+      margin: 5px 0;
+      width: 100%;
+      border-radius: 8px;
+      border: none;
+    }
+    button {
+      background: #38bdf8;
+      color: #020617;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+    th, td {
+      border-bottom: 1px solid #1e293b;
+      padding: 8px;
+      text-align: center;
+    }
+    th { color: #7dd3fc; }
+  </style>
+</head>
+<body>
+
+<form id="matchForm">
+  <h2>Добавить матч</h2>
+
+  <label>Дата матча</label><br>
+  <input type="date" id="date" required><br><br>
+
+  <label>Карта</label><br>
+  <input type="text" id="map" placeholder="Mirage" required><br><br>
+
+  <label>Результат</label><br>
+  <select id="result">
+    <option value="Win">Победа</option>
+    <option value="Lose">Поражение</option>
+    <option value="Draw">Ничья</option>
+  </select><br><br>
+
+  <h3>Игроки</h3>
+
+  <input id="p1n" placeholder="Игрок 1">
+  <input id="p1k" type="number" placeholder="K">
+  <input id="p1d" type="number" placeholder="D"><br>
+
+  <input id="p2n" placeholder="Игрок 2">
+  <input id="p2k" type="number" placeholder="K">
+  <input id="p2d" type="number" placeholder="D"><br>
+
+  <input id="p3n" placeholder="Игрок 3">
+  <input id="p3k" type="number" placeholder="K">
+  <input id="p3d" type="number" placeholder="D"><br>
+
+  <input id="p4n" placeholder="Игрок 4">
+  <input id="p4k" type="number" placeholder="K">
+  <input id="p4d" type="number" placeholder="D"><br>
+
+  <input id="p5n" placeholder="Игрок 5">
+  <input id="p5k" type="number" placeholder="K">
+  <input id="p5d" type="number" placeholder="D"><br><br>
+
+  <button type="submit">Сохранить матч</button>
+</form>
+
+<hr>
+
+<button id="clearAll">🗑 Очистить все матчи</button>
+
+<h2>Статистика команды</h2>
+<ul id="teamStats"></ul>
+
+<h2>История матчей</h2>
+<table border="1">
+  <th
+
+
+<h1>Команда PETRIK — статистика матчей CS2</h1>
+
+<section id="team">
+  <h2>Командная статистика</h2>
+  <ul id="teamStats"></ul>
+</section>
+
+<section id="players">
+  <h2>Статистика игроков</h2>
+  <h2>История матчей</h2>
+<p><b>MVP</b> — игрок с лучшим K/D в матче</p>
+<table>
+  <thead>
+    <tr>
+      <th>Дата</th>
+      <th>Карта</th>
+      <th>Результат</th>
+      <th>Командный K/D</th>
+      <th>MVP</th>
+    </tr>
+  </thead>
+  <tbody id="stats"></tbody>
+</table>
+
+<script>
+// === PETRIK CS2 MATCH TRACKER (STABLE BUILD v2) ===
+
+document.addEventListener('DOMContentLoaded', () => {
+  const form = document.getElementById('matchForm');
+  if (!form) {
+    console.error('❌ Форма matchForm не найдена');
+    return;
+  }
+  const stats = document.getElementById('stats');
+  const teamStats = document.getElementById('teamStats');
+  const playerStatsTable = document.getElementById('playerStats');
+  const clearBtn = document.getElementById('clearAll');
+
+  let matches = JSON.parse(localStorage.getItem('matches')) || [];
+
+  function save() {
+    localStorage.setItem('matches', JSON.stringify(matches));
+  }
+
+  function render() {
+    stats.innerHTML = '';
+    playerStatsTable.innerHTML = '';
+
+    const playersAgg = {};
+
+    matches.forEach(m => {
+      const totalK = m.players.reduce((a,p)=>a+p.k,0);
+      const totalD = m.players.reduce((a,p)=>a+p.d,0);
+      const teamKD = totalD ? (totalK/totalD).toFixed(2) : '∞';
+
+      let mvp = m.players[0];
+      let bestKD = mvp.d ? mvp.k/mvp.d : mvp.k;
+
+      m.players.forEach(p=>{
+    
+// === PETRIK CS2 MATCH TRACKER - Стабильная версия ===
+
+document.addEventListener('DOMContentLoaded', () => {
+  const form = document.getElementById('matchForm');
+  const stats = document.getElementById('stats');
+  const teamStats = document.getElementById('teamStats');
+  const playerStatsTable = document.getElementById('playerStats');
+  const clearBtn = document.getElementById('clearAll');
+
+  if (!form || !stats || !teamStats || !playerStatsTable) {
+    console.error('❌ Не все элементы найдены в HTML');
+    return;
+  }
+
+  let matches = JSON.parse(localStorage.getItem('matches')) || [];
+
+  function save() {
+    localStorage.setItem('matches', JSON.stringify(matches));
+  }
+
+ function render() {
+  stats.innerHTML = '';
+  playerStatsTable.innerHTML = '';
+
+  var playersAgg = {};
+
+  matches.forEach(function (m) {
+    var players = m.players || [];
+    var totalK = 0;
+    var totalD = 0;
+
+    players.forEach(function (p) {
+      totalK += p.k;
+      totalD += p.d;
+    });
+
+    var mvp = players[0] || { name: '-', k: 0, d: 1 };
+    var bestKD = mvp.d ? mvp.k / mvp.d : mvp.k;
+
+    players.forEach(function (p) {
+      var kd = p.d ? p.k / p.d : p.k;
+      if (kd > bestKD) {
+        bestKD = kd;
+        mvp = p;
+      }
+
+      if (!playersAgg[p.name]) {
+        playersAgg[p.name] = { m: 0, k: 0, d: 0, w: 0 };
+      }
+
+      playersAgg[p.name].m++;
+      playersAgg[p.name].k += p.k;
+      playersAgg[p.name].d += p.d;
+      if (m.result === 'Win') playersAgg[p.name].w++;
+    });
+
+    var tr = document.createElement('tr');
+    tr.innerHTML =
+      '<td>' + m.date + '</td>' +
+      '<td>' + m.map + '</td>' +
+      '<td>' + m.result + '</td>' +
+      '<td>' + (totalD ? (totalK / totalD).toFixed(2) : '∞') + '</td>' +
+      '<td>⭐ ' + mvp.name + '</td>';
+
+    stats.appendChild(tr);
+  });
+
+  var wins = 0;
+  var totalKAll = 0;
+  var totalDAll = 0;
+
+  matches.forEach(function (m) {
+    if (m.result === 'Win') wins++;
+    (m.players || []).forEach(function (p) {
+      totalKAll += p.k;
+      totalDAll += p.d;
+    });
+  });
+
+  teamStats.innerHTML =
+    '<li>Матчей: <b>' + matches.length + '</b></li>' +
+    '<li>Побед: <b>' + wins + '</b></li>' +
+    '<li>Winrate: <b>' +
+    (matches.length ? Math.round((wins / matches.length) * 100) : 0) +
+    '%</b></li>' +
+    '<li>Командный K/D: <b>' +
+    (totalDAll ? (totalKAll / totalDAll).toFixed(2) : 0) +
+    '</b></li>';
+
+  playerStatsTable.innerHTML = '';
+  for (var name in playersAgg) {
+    var p = playersAgg[name];
+    var trp = document.createElement('tr');
+    trp.innerHTML =
+      '<td>' + name + '</td>' +
+      '<td>' + p.m + '</td>' +
+      '<td>' + p.k + '</td>' +
+      '<td>' + p.d + '</td>' +
+      '<td>' + (p.k / (p.d || 1)).toFixed(2) + '</td>' +
+      '<td>' + Math.round((p.w / p.m) * 100) + '%</td>';
+    playerStatsTable.appendChild(trp);
+  }
+
+  localStorage.setItem('matches', JSON.stringify(matches));
+}
+});
+
+
+</body>
+
+<ul id="teamStats"></ul>
+<table border="1">
+  <thead>
+    <tr>
+      <th>Дата</th>
+      <th>Карта</th>
+      <th>Результат</th>
+      <th>Командный K/D</th>
+      <th>MVP</th>
+    </tr>
+  </thead>
+  <tbody id="stats"></tbody>
+</table>
+<table border="1">
+  <thead>
+    <tr>
+      <th>Игрок</th>
+      <th>Матчи</th>
+      <th>K</th>
+      <th>D</th>
+      <th>K/D</th>
+      <th>Winrate</th>
+    </tr>
+  </thead>
+  <tbody id="playerStats"></tbody>
+</table>
+
+</html>
